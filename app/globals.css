@@ -1,17 +1,9 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* ZeroCraftr brand color variables */
 :root {
-  --color-primary: #0A1A2F;
-  --color-secondary: #7EC67E;
-  --color-accent: #1E8C9A;
-  --color-background: #FFFFFF;
-  --color-surface: #F3F4F6;
-  --color-text: #0A0A0A;
-  --color-text-muted: #555A60;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -83,21 +75,20 @@
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Inter Fallback';
-  --font-mono: 'Geist', 'Geist Fallback';
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--color-primary);
+  --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--color-secondary);
+  --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--color-accent);
+  --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -123,57 +114,110 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Removed @layer base with @apply to fix Tailwind v4 parsing issues */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
 
-* {
-  border-color: var(--border);
-  outline-color: var(--ring);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: white;
-  color: #0A0A0A;
+  color: #0a0a0a;
 }
 
-/* Utility classes for ZeroCraftr design system */
-.btn-primary {
-  padding: 0.75rem 1.5rem;
-  background-color: #0A1A2F;
+* {
+  border-color: oklch(0.922 0 0);
+}
+
+::selection {
+  background-color: #0a1a2f;
   color: white;
-  border-radius: 12px;
-  font-weight: 600;
-  transition: all 0.2s ease;
 }
 
-.btn-primary:hover {
-  opacity: 0.9;
+/* Animation keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.btn-secondary {
-  padding: 0.75rem 1.5rem;
-  background-color: white;
-  border: 2px solid #0A1A2F;
-  color: #0A1A2F;
-  border-radius: 12px;
-  font-weight: 600;
-  transition: all 0.2s ease;
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-.btn-secondary:hover {
-  background-color: #F3F4F6;
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-.card-shadow {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
 }
 
-.section-title {
-  font-size: 2.25rem;
-  font-weight: 900;
-  color: #0A1A2F;
+@keyframes popupScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
-.section-subtitle {
-  font-size: 1.125rem;
-  color: #555A60;
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Utility classes */
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
 }
